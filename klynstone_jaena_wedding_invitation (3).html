@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Klynstone Niño & Jaena Mae</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F2',
+                        champagne: '#C5A059',
+                        champagneLight: '#E8D8B5',
+                        blush: '#F4E7E4',
+                        charcoal: '#3A3532',
+                        taupe: '#7A7067',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and visual polish */
+        body {
+            background-color: #FAF7F2;
+            color: #3A3532;
+            overflow-x: hidden;
+        }
+
+        /* Fade-in on scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delicate gold frame border */
+        .gold-frame {
+            position: relative;
+        }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            pointer-events: none;
+            border-radius: 0.75rem;
+        }
+
+        /* Pulse animation for music icon when playing */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
+        }
+        .music-playing {
+            animation: softPulse 2.8s infinite;
+        }
+        
+        /* Envelope flap animation */
+        .envelope-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .envelope-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(122, 112, 103, 0.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-charcoal">
+
+    <!-- =================================================================== -->
+    <!-- BACKGROUND AUDIO ELEMENT                                            -->
+    <!-- To change the song, edit SONG_TITLE and SONG_FILE in the script     -->
+    <!-- section at the bottom of this file.                                 -->
+    <!-- =================================================================== -->
+    <audio id="bg-music" loop preload="auto">
+        <source id="audio-source" src="beautiful-in-white.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =================================================================== -->
+    <!-- 1. OPEN INVITATION WELCOME OVERLAY (Triggers Music Autoplay)        -->
+    <!-- =================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-ivory transition-all duration-1000 ease-in-out">
+        <!-- Soft background image blur -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-20 scale-200" style="background-image: url('couple-photo.png');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/90 to-ivory"></div>
+
+        <!-- Centered Invitation Envelope Card -->
+        <div class="relative z-10 max-w-md w-full mx-4 text-center px-6 py-12 sm:py-16 rounded-2xl bg-white/80 backdrop-blur-md shadow-2xl border border-champagne/30">
+            <p class="text-xs uppercase tracking-[0.35em] text-taupe mb-4">You Are Cordially Invited To</p>
+            <p class="font-serif italic text-champagne text-lg mb-2">The Wedding of</p>
+            <h1 class="font-script text-5xl sm:text-6xl text-charcoal leading-tight mb-2">
+                Klynstone Niño
+            </h1>
+            <p class="font-serif text-xl text-champagne my-1">&amp;</p>
+            <h1 class="font-script text-5xl sm:text-6xl text-charcoal leading-tight mb-6">
+                Jaena Mae
+            </h1>
+            <div class="w-16 h-[1px] bg-champagne/60 mx-auto mb-5"></div>
+            <p class="font-serif text-lg tracking-widest text-taupe mb-8">JANUARY 30, 2027</p>
+
+            <button id="open-invitation-btn" class="inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-champagne text-white text-xs uppercase tracking-[0.25em] font-medium shadow-lg hover:bg-[#b08d4b] active:scale-95 transition-all duration-300 cursor-pointer">
+                <!-- Mail Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                Open Invitation
+            </button>
+            <p class="text-[11px] text-taupe/70 mt-4 tracking-wide">Tap to open &amp; play music</p>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MAIN WEBSITE CONTENT                                                -->
+    <!-- =================================================================== -->
+    <main id="main-content" class="opacity-100">
+
+        <!-- 2. HERO SECTION -->
+        <section class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+            <!-- Hero Background Photo -->
+            <div class="absolute inset-0 z-0">
+                <img src="couple-photo.png" 
+                     alt="Klynstone Niño & Jaena Mae" 
+                     class="w-full h-full object-cover object-top"
+                     onerror="this.src='https://placehold.co/1500x2000/F4E7E4/7A7067?text=Klynstone+%26+Jaena'">
+                <!-- Romantic Warm Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/30 to-ivory"></div>
+            </div>
+
+            <!-- Hero Text Content -->
+            <div class="relative z-10 text-center px-6 pt-20 pb-12 max-w-4xl mx-auto">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.4em] text-ivory/95 mb-4 drop-shadow">The Wedding of</p>
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-white drop-shadow-md leading-tight mb-2">
+                    Klynstone Niño
+                </h1>
+                <span class="block font-serif italic text-2xl sm:text-3xl text-champagneLight my-1 drop-shadow">&amp;</span>
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-white drop-shadow-md leading-tight mb-6">
+                    Jaena Mae
+                </h1>
+                <div class="flex items-center justify-center gap-4 mb-10">
+                    <span class="w-12 sm:w-20 h-[1px] bg-ivory/70"></span>
+                    <p class="font-serif text-lg sm:text-2xl tracking-[0.25em] text-ivory uppercase drop-shadow">
+                        January 30, 2027
+                    </p>
+                    <span class="w-12 sm:w-20 h-[1px] bg-ivory/70"></span>
+                </div>
+
+                <!-- Live Countdown Timer -->
+                <div class="inline-grid grid-cols-4 gap-3 sm:gap-6 px-6 sm:px-10 py-5 rounded-2xl bg-white/85 backdrop-blur-md shadow-xl border border-champagne/30">
+                    <div class="text-center">
+                        <span id="days" class="block font-serif text-3xl sm:text-4xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-taupe">Days</span>
+                    </div>
+                    <div class="text-center border-l border-champagne/25 pl-3 sm:pl-6">
+                        <span id="hours" class="block font-serif text-3xl sm:text-4xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-taupe">Hours</span>
+                    </div>
+                    <div class="text-center border-l border-champagne/25 pl-3 sm:pl-6">
+                        <span id="minutes" class="block font-serif text-3xl sm:text-4xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-taupe">Mins</span>
+                    </div>
+                    <div class="text-center border-l border-champagne/25 pl-3 sm:pl-6">
+                        <span id="seconds" class="block font-serif text-3xl sm:text-4xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-taupe">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Scroll Indicator -->
+            <a href="#couple" class="relative z-10 mt-auto mb-8 flex flex-col items-center text-charcoal/70 hover:text-champagne transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.3em] mb-2">Scroll Down</span>
+                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- 3. COUPLE INTRO & FEATURED RING PHOTO -->
+        <section id="couple" class="py-20 sm:py-28 px-6 bg-ivory">
+            <div class="max-w-5xl mx-auto">
+                <!-- Quote / Welcome Heading -->
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">Forever Begins</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mb-6">Two Hearts, One Promise</h2>
+                    <p class="font-serif italic text-lg sm:text-xl text-taupe leading-relaxed">
+                        &ldquo;With joyful hearts and the blessing of our families, we warmly invite you to witness and celebrate the beginning of our forever as we unite in love and marriage.&rdquo;
+                    </p>
+                </div>
+
+                <!-- Couple Full Names & Ring Showcase -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal">
+                    <!-- Framed Ring Photo -->
+                    <div class="gold-frame rounded-2xl overflow-hidden shadow-xl bg-white p-3">
+                        <img src="ring.png" 
+                             alt="Wedding Rings of Klynstone and Jaena" 
+                             class="w-full h-80 sm:h-96 object-cover rounded-xl"
+                             onerror="this.src='https://placehold.co/800x800/FAF7F2/C5A059?text=Wedding+Rings'">
+                    </div>
+
+                    <!-- Full Names Card -->
+                    <div class="text-center md:text-left space-y-8 px-2">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.3em] text-champagne mb-2">The Groom</p>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+                                Klynstone Niño E. Presores
+                            </h3>
+                        </div>
+
+                        <div class="flex items-center justify-center md:justify-start gap-4">
+                            <span class="w-10 h-[1px] bg-champagne/60"></span>
+                            <span class="font-script text-4xl text-champagne">&amp;</span>
+                            <span class="w-10 h-[1px] bg-champagne/60"></span>
+                        </div>
+
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.3em] text-champagne mb-2">The Bride</p>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+                                Jaena Mae M. Rusiana
+                            </h3>
+                        </div>
+
+                        <div class="pt-4 border-t border-champagne/20">
+                            <p class="text-sm text-taupe leading-relaxed">
+                                Engraved inside our rings are our names and a promise to cherish, honor, and love one another—today, tomorrow, and for all the days of our lives.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EVENT DETAILS SECTION (Ceremony & Reception - No RSVP) -->
+        <section id="details" class="py-20 sm:py-28 px-6 bg-blush/50 border-y border-champagne/20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">When &amp; Where</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mb-4">Wedding Details</h2>
+                    <p class="text-sm text-taupe">Saturday, January 30, 2027</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                    <!-- Ceremony Card -->
+                    <div class="bg-white rounded-2xl p-8 sm:p-10 text-center shadow-lg border border-champagne/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blush flex items-center justify-center text-champagne mb-6">
+                            <!-- Rings / Heart Icon -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-3xl text-charcoal mb-2">The Ceremony</h3>
+                        <p class="text-xs uppercase tracking-[0.25em] text-champagne mb-6">Saturday, January 30, 2027</p>
+                        <div class="w-12 h-[1px] bg-champagne/40 mb-6"></div>
+                        <p class="font-medium text-charcoal mb-1">[Ceremony Time  8:00 AM]</p>
+                        <p class="text-sm text-taupe leading-relaxed">
+                            SAINT AGUSTINE PARISH CHURCH<br>
+                            POBLACION, ALCANTARA, CEBU
+                        </p>
+                    </div>
+
+                    <!-- Reception Card -->
+                    <div class="bg-white rounded-2xl p-8 sm:p-10 text-center shadow-lg border border-champagne/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blush flex items-center justify-center text-champagne mb-6">
+                            <!-- Celebration / Sparkles Icon -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-3xl text-charcoal mb-2">The Reception</h3>
+                        <p class="text-xs uppercase tracking-[0.25em] text-champagne mb-6">Following the Ceremony</p>
+                        <div class="w-12 h-[1px] bg-champagne/40 mb-6"></div>
+                        <p class="font-medium text-charcoal mb-1">[Reception Time  11:00 PM]</p>
+                        <p class="text-sm text-taupe leading-relaxed">
+                            RUSIANA RESIDENCE<br>
+                            PUROK 6 PALANAS, ALCANTARA, CEBU
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+		
+		    <!-- Heartfelt Letter from the Couple -->
+		
+		 <!-- Heartfelt Letter from the Couple -->
+        <div class="stationery-card mx-auto max-w-3xl rounded-2xl px-7 py-12 sm:px-14 sm:py-16 text-center mb-16 reveal">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-gold mb-3">A Note From Our Hearts</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-espresso mb-6">
+            Dear Family &amp; Friends,
+          </h2>
+          <div class="space-y-4 font-serif text-lg sm:text-xl leading-relaxed text-espressoSoft">
+            <p>
+              As we prepare to step into this new chapter as husband and wife, we pause with deep
+              gratitude for each of you. Thank you for the love you have poured into our lives, for the
+              prayers that have carried us, and for the joy you have shared with us along the way.
+            </p>
+            <p>
+              Whether you are standing beside us in person or celebrating with us from afar, please know
+              that your blessings and kind wishes are the most treasured gifts we could ever receive.
+            </p>
+          </div>
+          <p class="mt-8 font-script text-4xl text-espresso">
+            With all our love, Klynstone &amp; Jaena
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- 5. GIFT GUIDE SECTION (Things, Heartfelt Letters in Envelope, QR & Cash Envelope) -->
+        <section id="gifts" class="py-20 sm:py-28 px-6 bg-ivory">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">A Note On Gifts</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mb-6">Gift Guide</h2>
+                    <p class="font-serif italic text-lg sm:text-xl text-taupe leading-relaxed">
+                        Your love, laughter, and presence on our wedding day are the greatest gifts we could ever ask for. Should you wish to honor us with a gift, here are a few thoughtful ways:
+                    </p>
+                </div>
+
+                <!-- 3 Gift Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+
+                    <!-- Card 1: Things / Home Essentials -->
+                    <div class="envelope-card bg-white rounded-2xl p-8 text-center border border-champagne/25 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-ivory border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                                <!-- Gift Box Icon -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-charcoal mb-3">Home Essentials</h3>
+                            <p class="text-sm text-taupe leading-relaxed mb-4">
+                                If you prefer to give something tangible, we warmly welcome any thoughtful household items or keepsakes to help us build our new home together.
+                            </p>
+                        </div>
+                        <span class="inline-block text-[11px] uppercase tracking-[0.2em] text-champagne font-medium pt-4 border-t border-champagne/15">
+                            Given with Love
+                        </span>
+                    </div>
+
+                    <!-- Card 2: Heartfelt & Guidance Letters in an Envelope -->
+                    <div class="envelope-card bg-white rounded-2xl p-8 text-center border border-champagne/40 shadow-md ring-1 ring-champagne/20 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-champagneLight via-champagne to-champagneLight"></div>
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-blush border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                                <!-- Envelope Icon -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-charcoal mb-3">Heartfelt &amp; Guidance Letters</h3>
+                            <p class="text-sm text-taupe leading-relaxed mb-4">
+                                What we will treasure most are your words. Please write a heartfelt letter, a blessing, or marriage guidance and place it inside an <strong>envelope</strong> for us to read and keep for years to come.
+                            </p>
+                        </div>
+                        <span class="inline-block text-[11px] uppercase tracking-[0.2em] text-champagne font-medium pt-4 border-t border-champagne/15">
+                            In an Envelope
+                        </span>
+                    </div>
+
+                    <!-- Card 3: Monetary Gift (QR & Personal Envelope) -->
+                    <div class="envelope-card bg-white rounded-2xl p-8 text-center border border-champagne/25 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-ivory border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                                <!-- QR / Wallet Icon -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-charcoal mb-3">Monetary Gift</h3>
+                            <p class="text-sm text-taupe leading-relaxed mb-6">
+                                Should you wish to bless us with a monetary gift toward our future, you may send it via QR code or hand it to us personally inside an <strong>envelope</strong>.
+                            </p>
+                        </div>
+                        <button id="open-qr-btn" class="w-full py-2.5 px-4 rounded-full bg-ivory hover:bg-champagne hover:text-white text-champagne border border-champagne/40 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300 cursor-pointer">
+                            View QR Code
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOOTER -->
+        <footer class="py-14 px-6 bg-white border-t border-champagne/20 text-center">
+            <p class="font-script text-4xl sm:text-5xl text-charcoal mb-3">Klynstone Niño &amp; Jaena Mae</p>
+            <p class="text-xs uppercase tracking-[0.3em] text-champagne mb-4">January 30, 2027</p>
+            <p class="text-xs text-taupe/80">With love and gratitude &bull; We cannot wait to celebrate with you.</p>
+        </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- QR CODE MODAL                                                       -->
+    <!-- =================================================================== -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4">
+        <div class="relative bg-white rounded-2xl max-w-sm w-full p-8 text-center shadow-2xl border border-champagne/30">
+            <button id="close-qr-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivory text-taupe hover:text-charcoal flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <p class="text-xs uppercase tracking-[0.3em] text-champagne mb-2">Gift Registry</p>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Scan QR Code</h3>
+
+            <!-- Replace 'my-qr-code.png' with your actual GCash / Bank QR image file -->
+            <div class="p-3 bg-ivory rounded-xl border border-champagne/25 inline-block mb-4">
+                <img src="my-qr-code.jpg" 
+                     alt="Monetary Gift QR Code" 
+                     class="w-48 h-48 object-contain mx-auto rounded-lg"
+                     onerror="this.src='https://placehold.co/300x300/FAF7F2/C5A059?text=Replace+with%0Ayour+QR+Image'">
+            </div>
+
+            <p class="text-xs text-taupe leading-relaxed mb-2">
+                <strong>Account Name:</strong> Klynstone Niño E. Presores
+            </p>
+            <p class="text-[11px] text-taupe/75 italic">
+                You may also give your gift in person inside an envelope on our wedding day.
+            </p>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FLOATING MUSIC PLAYER BUTTON                                        -->
+    <!-- =================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex items-center gap-3">
+        <!-- Song Title Pill -->
+        <div id="song-badge" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md shadow-md border border-champagne/30 text-xs text-charcoal transition-opacity duration-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span id="song-title-display" class="tracking-wide font-medium">Beautiful in White - Westlife</span>
+        </div>
+
+        <!-- Play / Pause Toggle Button -->
+        <button id="music-toggle-btn" class="w-12 h-12 rounded-full bg-champagne text-white shadow-lg flex items-center justify-center hover:bg-[#b08d4b] transition-all cursor-pointer" aria-label="Toggle Music" title="Play / Pause Music">
+            <!-- Play Icon -->
+            <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+            </svg>
+            <!-- Pause Icon (hidden by default) -->
+            <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                    -->
+    <!-- =================================================================== -->
+    <script>
+        /* =================================================================
+         * EASY MUSIC CONFIGURATION
+         * Change the title and filename below to swap the background song!
+         * Make sure the .mp3 file is saved in the same folder as index.html.
+         * ================================================================= */
+        const SONG_TITLE = "Beautiful in White - Westlife";
+        const SONG_FILE  = "Beautiful in White.mp3";
+
+        // Apply song configuration on load
+        const bgMusic = document.getElementById('bg-music');
+        const audioSource = document.getElementById('audio-source');
+        const songTitleDisplay = document.getElementById('song-title-display');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+
+        songTitleDisplay.textContent = SONG_TITLE;
+        audioSource.src = SONG_FILE;
+        bgMusic.load();
+
+        let isPlaying = false;
+
+        function updateMusicUI(playing) {
+            isPlaying = playing;
+            if (playing) {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                musicToggleBtn.classList.add('music-playing');
+            } else {
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                musicToggleBtn.classList.remove('music-playing');
+            }
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                updateMusicUI(true);
+            }).catch((err) => {
+                console.log("Autoplay waiting for user gesture or missing audio file:", err);
+                updateMusicUI(false);
+            });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                updateMusicUI(false);
+            } else {
+                playMusic();
+            }
+        }
+
+        musicToggleBtn.addEventListener('click', toggleMusic);
+
+        /* =================================================================
+         * WELCOME OVERLAY & INVITATION OPEN
+         * ================================================================= */
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const openInvitationBtn = document.getElementById('open-invitation-btn');
+
+        openInvitationBtn.addEventListener('click', () => {
+            // Start background music immediately on user click
+            playMusic();
+
+            // Smoothly fade out the welcome overlay
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                welcomeOverlay.style.display = 'none';
+            }, 950);
+        });
+
+        /* =================================================================
+         * LIVE COUNTDOWN TIMER TO JANUARY 30, 2027
+         * ================================================================= */
+        const weddingDate = new Date("January 30, 2027 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* =================================================================
+         * SCROLL REVEAL ANIMATION
+         * ================================================================= */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        /* =================================================================
+         * QR CODE MODAL
+         * ================================================================= */
+        const qrModal = document.getElementById('qr-modal');
+        const openQrBtn = document.getElementById('open-qr-btn');
+        const closeQrBtn = document.getElementById('close-qr-btn');
+
+        openQrBtn.addEventListener('click', () => {
+            qrModal.classList.remove('hidden');
+            qrModal.classList.add('flex');
+        });
+
+        function closeQrModal() {
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex');
+        }
+
+        closeQrBtn.addEventListener('click', closeQrModal);
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) closeQrModal();
+        });
+    </script>
+</body>
+</html>
